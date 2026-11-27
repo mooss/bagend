@@ -1,4 +1,4 @@
-package lazy
+package seq2
 
 import "iter"
 
@@ -21,4 +21,15 @@ func SplitErr[T any](seq iter.Seq2[T, error]) (iter.Seq[T], func() error) {
 	}
 
 	return res, func() error { return err }
+}
+
+// First returns the first pair in the sequence along with a boolean set to false if there was
+// nothing left in the sequence.
+func First[T, U any](seq iter.Seq2[T, U]) (T, U, bool) {
+	for ela, elb := range seq {
+		return ela, elb, true
+	}
+	var ela T
+	var elb U
+	return ela, elb, false
 }
