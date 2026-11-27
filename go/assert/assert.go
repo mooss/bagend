@@ -62,9 +62,15 @@ func (a A) RunCases[Case any](
 //////////////////////////
 // testing.T forwarding //
 
-func (a A) Fatal(args ...any)                 { a.T.Fatal(args...) }
-func (a A) Fatalf(format string, args ...any) { a.T.Fatalf(format, args...) }
-func (a A) Helper()                           { a.T.Helper() }
+func (a A) Fatal(args ...any) {
+	a.T.Helper()
+	a.T.Fatal(args...)
+}
+func (a A) Fatalf(format string, args ...any) {
+	a.T.Helper()
+	a.T.Fatalf(format, args...)
+}
+func (a A) Helper() { a.T.Helper() }
 
 func (a A) Run(name string, fun func(A)) {
 	a.T.Run(name, func(t *testing.T) {

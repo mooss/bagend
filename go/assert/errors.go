@@ -7,7 +7,7 @@ import (
 // ErrorContains fails if err is nil or does not contain sub.
 // An empty sub only checks for an error.
 func (a A) ErrorContains(err error, sub string) {
-	a.Helper()
+	a.T.Helper()
 	if err == nil {
 		a.Fatalf("expected error containing %q, got nil", sub)
 	}
@@ -18,7 +18,7 @@ func (a A) ErrorContains(err error, sub string) {
 
 // Must returns v when err is nil, otherwise fails.
 func (a A) Must[T any](v T, err error) T {
-	a.Helper()
+	a.T.Helper()
 	if err != nil {
 		a.Fatalf("unexpected error: %v", err)
 	}
@@ -27,7 +27,7 @@ func (a A) Must[T any](v T, err error) T {
 
 // MustError fails if err == nil.
 func (a A) MustError(err error) {
-	a.Helper()
+	a.T.Helper()
 	if err == nil {
 		a.Fatal("expected error, got nil")
 	}
@@ -35,7 +35,7 @@ func (a A) MustError(err error) {
 
 // NoError fails if err != nil.
 func (a A) NoError(err error) {
-	a.Helper()
+	a.T.Helper()
 	if err != nil {
 		a.Fatalf("unexpected error: %v", err)
 	}
