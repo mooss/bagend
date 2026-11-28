@@ -5,8 +5,8 @@ import (
 	"os"
 )
 
-func Fatal(err error) {
-	fmt.Fprintln(os.Stderr, "Fatal:", err)
+func Fatal(args ...any) {
+	fmt.Fprintln(os.Stderr, append([]any{"Fatal:"}, args...)...)
 	os.Exit(1)
 }
 
