@@ -11,8 +11,7 @@ import (
 func TestToMap(t *testing.T) {
 	t.Run("maps keys and values and keeps the last value for duplicate keys", func(t *testing.T) {
 		result := lie.ToMap(
-			func(x int) int { return x % 2 },
-			func(x int) int { return x * x },
+			func(x int) (int, int) { return x % 2, x * x },
 			[]int{1, 2, 3, 4},
 		)
 
@@ -29,8 +28,7 @@ func TestToMap(t *testing.T) {
 
 	t.Run("empty input", func(t *testing.T) {
 		result := lie.ToMap(
-			func(x int) int { return x },
-			func(x int) int { return x },
+			func(x int) (int, int) { return x, x },
 			[]int{},
 		)
 		if len(result) != 0 {
