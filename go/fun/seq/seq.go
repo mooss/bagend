@@ -12,9 +12,33 @@ func First[T any](seq iter.Seq[T]) (T, bool) {
 	return ela, false
 }
 
+// Fold applies fun cumulatively to the elements of rest, starting from the initial value acc, and
+// returns the resulting accumulated value.
 func Fold[T any](fun func(T, T) T, acc T, rest iter.Seq[T]) T {
 	for el := range rest {
 		acc = fun(acc, el)
 	}
 	return acc
+}
+
+// SplitAfter splits seq into consecutive slices, ending each slice with an element for which pred
+// returns true.
+// Any trailing elements that do not satisfy pred are yielded as a final slice.
+func SplitAfter[T any](pred func(T) bool, seq iter.Seq[T]) iter.Seq[[]T] {
+	return func(yield func([]T) bool) {
+		acc := []T{}
+		for el := range seq {
+			acc = append(acc, el)
+			if pred(el) {
+				if !yield(acc) {
+					return
+				}
+				acc = []T{}
+			}
+
+		}
+		if len(acc) != 0 {
+			yield(acc)
+		}
+	}
 }
