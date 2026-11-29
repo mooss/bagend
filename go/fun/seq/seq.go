@@ -21,6 +21,17 @@ func Fold[T any](fun func(T, T) T, acc T, rest iter.Seq[T]) T {
 	return acc
 }
 
+// Map2 applies fun to each element in seq and yields the result.
+func Map2[From, To1, To2 any](fun func(From) (To1, To2), seq iter.Seq[From]) iter.Seq2[To1, To2] {
+	return func(yield func(To1, To2) bool) {
+		for el := range seq {
+			if !yield(fun(el)) {
+				return
+			}
+		}
+	}
+}
+
 // SplitAfter splits seq into consecutive slices, ending each slice with an element for which pred
 // returns true.
 // Any trailing elements that do not satisfy pred are yielded as a final slice.
