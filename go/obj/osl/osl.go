@@ -34,3 +34,9 @@ func (s *Slice[T]) Cat(args ...[]T) *Slice[T] {
 	*s = slices.Concat(append([][]T{*s}, args...)...)
 	return s
 }
+
+////////////////////
+// Free functions //
+
+// Empty returns true when s is empty.
+func Empty[S ~[]T, T any](s S) bool { return len(s) == 0 }

@@ -11,3 +11,9 @@ func (s Str) IsPrefix(other string) bool { return strings.HasPrefix(other, strin
 
 // CutLeft removes the s prefix from other, reporting whether it was present.
 func (s Str) CutLeft(other string) (string, bool) { return strings.CutPrefix(other, string(s)) }
+
+////////////////////
+// Free functions //
+
+// Empty returns true when s is empty.
+func Empty[S ~string](s S) bool { return len(s) == 0 }
