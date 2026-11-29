@@ -2,7 +2,7 @@ package seq
 
 import "iter"
 
-// Count counts the number of elements in a sequence fulfilling the given predicate.
+// Count counts the number of elements in a sequence fulfilling pred.
 func Count[T any](pred func(T) bool, seq iter.Seq[T]) int {
 	res := 0
 	for el := range seq {
@@ -11,6 +11,17 @@ func Count[T any](pred func(T) bool, seq iter.Seq[T]) int {
 		}
 	}
 	return res
+}
+
+// Filter yields all the elements of seq fulfilling pred.
+func Filter[T any](pred func(T) bool, seq iter.Seq[T]) iter.Seq[T] {
+	return func(yield func(T) bool) {
+		for el := range seq {
+			if pred(el) && !yield(el) {
+				return
+			}
+		}
+	}
 }
 
 // First returns the first element in the sequence along with a boolean set to false if there was
@@ -57,7 +68,6 @@ func SplitAfter[T any](pred func(T) bool, seq iter.Seq[T]) iter.Seq[[]T] {
 				}
 				acc = []T{}
 			}
-
 		}
 		if len(acc) != 0 {
 			yield(acc)
