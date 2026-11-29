@@ -2,6 +2,17 @@ package seq
 
 import "iter"
 
+// Count counts the number of elements in a sequence fulfilling the given predicate.
+func Count[T any](pred func(T) bool, seq iter.Seq[T]) int {
+	res := 0
+	for el := range seq {
+		if pred(el) {
+			res++
+		}
+	}
+	return res
+}
+
 // First returns the first element in the sequence along with a boolean set to false if there was
 // nothing left in the sequence.
 func First[T any](seq iter.Seq[T]) (T, bool) {
