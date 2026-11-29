@@ -6,6 +6,11 @@ import "reflect"
 // Identity returns its only argument as-is.
 func Identity[T any](arg T) T { return arg }
 
+// Not negates a predicate.
+func Not[T any](pred func(T) bool) func(T) bool {
+	return func(el T) bool { return !pred(el) }
+}
+
 ////////////////////
 // Zero functions //
 
