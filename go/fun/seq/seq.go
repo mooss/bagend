@@ -43,6 +43,17 @@ func Fold[T any](fun func(T, T) T, acc T, rest iter.Seq[T]) T {
 	return acc
 }
 
+// Map applies fun to each element in seq and yields the result.
+func Map[From, To any](fun func(From) To, seq iter.Seq[From]) iter.Seq[To] {
+	return func(yield func(To) bool) {
+		for el := range seq {
+			if !yield(fun(el)) {
+				return
+			}
+		}
+	}
+}
+
 // Map2 applies fun to each element in seq and yields the result.
 func Map2[From, To1, To2 any](fun func(From) (To1, To2), seq iter.Seq[From]) iter.Seq2[To1, To2] {
 	return func(yield func(To1, To2) bool) {
