@@ -15,6 +15,20 @@ func CollectE[T any](source iter.Seq2[T, error]) ([]T, error) {
 	return res, nil
 }
 
+// CollectAllE collects all elements and errors from a fallible iterator.
+func CollectAllE[T any](source iter.Seq2[T, error]) ([]T, []error) {
+	var res []T
+	var errs []error
+	for el, err := range source {
+		if err != nil {
+			errs = append(errs, err)
+		} else {
+			res = append(res, el)
+		}
+	}
+	return res, errs
+}
+
 // EnsureFinal appends a final element to a slice if not there already.
 func EnsureFinal[T comparable](source []T, final T) []T {
 	if len(source) == 0 {
