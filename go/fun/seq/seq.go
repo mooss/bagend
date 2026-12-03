@@ -85,3 +85,14 @@ func SplitAfter[T any](pred func(T) bool, seq iter.Seq[T]) iter.Seq[[]T] {
 		}
 	}
 }
+
+// Var turns variadic arguments into a sequence.
+func Var[T any](args ...T) iter.Seq[T] {
+	return func(yield func(T) bool) {
+		for _, arg := range args {
+			if !yield(arg) {
+				return
+			}
+		}
+	}
+}
