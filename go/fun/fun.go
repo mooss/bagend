@@ -11,14 +11,28 @@ func Not[T any](pred func(T) bool) func(T) bool {
 	return func(el T) bool { return !pred(el) }
 }
 
-// Or returns a function that returns true when either left or right return true.
-func Or[T any](left func(T) bool, right func(T) bool) func(T) bool {
-	return func(el T) bool { return left(el) || right(el) }
+// Or returns a function that returns true when one of preds.
+func Or[T any](preds ...func(T) bool) func(T) bool {
+	return func(el T) bool {
+		for _, pred := range preds {
+			if pred(el) {
+				return true
+			}
+		}
+		return false
+	}
 }
 
 // And returns a function that returns true when both left and right return true.
-func And[T any](left func(T) bool, right func(T) bool) func(T) bool {
-	return func(el T) bool { return left(el) && right(el) }
+func And[T any](preds ...func(T) bool) func(T) bool {
+	return func(el T) bool {
+		for _, pred := range preds {
+			if !pred(el) {
+				return false
+			}
+		}
+		return true
+	}
 }
 
 ////////////////////
