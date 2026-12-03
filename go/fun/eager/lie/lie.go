@@ -42,6 +42,19 @@ func EnsureFinal[T comparable](source []T, final T) []T {
 	return append(source, final)
 }
 
+// Harvest calls fun in a loop until it returns an error, in which case it returns the accumulated
+// result and the error.
+func Harvest[T any](fun func() (T, error)) ([]T, error) {
+	var res []T
+	for {
+		el, err := fun()
+		if err != nil {
+			return res, err
+		}
+		res = append(res, el)
+	}
+}
+
 // Partition splits a slice into two slices based on a the given predicate.
 // The first result contains the elements for which the predicate returns true, the second contains
 // the rest.
