@@ -22,3 +22,12 @@ func Must0(err error) {
 		Fatal(err)
 	}
 }
+
+// Qualify adds a `prefix: ` prefix to an existing error (does nothing if err is nil).
+func Qualify(err error, prefix string) error {
+	if err == nil {
+		return nil
+	}
+
+	return fmt.Errorf("%s: %w", prefix, err)
+}
