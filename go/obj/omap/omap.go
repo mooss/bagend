@@ -1,6 +1,7 @@
 package omap
 
 import (
+	"fmt"
 	"iter"
 	"maps"
 )
@@ -17,6 +18,9 @@ func NewI[K comparable, V any](source iter.Seq2[K, V]) Map[K, V] {
 	maps.Insert(m, source)
 	return m
 }
+
+// Cast casts a primitive map to Map.
+func Cast[K comparable, V any](m map[K]V) Map[K, V] { return m }
 
 //////////////////////
 // Mutating methods //
@@ -59,12 +63,23 @@ func (m Map[K, V]) Contains(key K) bool {
 	return ok
 }
 
+// Empty reports whether the map is empty.
+func (m Map[K, V]) Empty() bool { return len(m) == 0 }
+
 // Get returns the value for key.
 // Returns the zero value if key is absent.
 func (m Map[K, V]) Get(key K) V { return m[key] }
 
-// Empty reports whether the map is empty.
-func (m Map[K, V]) Empty() bool { return len(m) == 0 }
-
 // Len returns the number of entries in the map.
 func (m Map[K, V]) Len() int { return len(m) }
+
+// MustGet returns the value for key.
+// Returns an error if key is absent.
+func (m Map[K, V]) MustGet(key K) (V, error) {
+	res, ok := m[key]
+	if !ok {
+		var zero V
+		return zero, fmt.Errorf("missing key %v", key)
+	}
+	return res, nil
+}

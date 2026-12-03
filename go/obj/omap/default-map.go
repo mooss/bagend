@@ -28,20 +28,6 @@ func (m DefaultMap[K, V]) Get(key K) V {
 ///////////////////////////
 // Forwarded Map methods //
 
-// Set sets key to value and returns the map.
-func (m DefaultMap[K, V]) Set(key K, value V) DefaultMap[K, V] { m.Map.Set(key, value); return m }
-
-// Remove removes keys from the map and returns the map.
-func (m DefaultMap[K, V]) Remove(keys ...K) DefaultMap[K, V] { m.Map.Remove(keys...); return m }
-
-// Keys returns an iterator over the keys of the map.
-// Iteration order is unspecified.
-func (m DefaultMap[K, V]) Keys() iter.Seq[K] { return m.Map.Keys() }
-
-// Values returns an iterator over the values of the map.
-// Iteration order is unspecified.
-func (m DefaultMap[K, V]) Values() iter.Seq[V] { return m.Map.Values() }
-
 // All returns an iterator over the key-value pairs of the map.
 // Iteration order is unspecified.
 func (m DefaultMap[K, V]) All() iter.Seq2[K, V] { return m.Map.All() }
@@ -52,5 +38,23 @@ func (m DefaultMap[K, V]) Contains(key K) bool { return m.Map.Contains(key) }
 // Empty reports whether the map is empty.
 func (m DefaultMap[K, V]) Empty() bool { return m.Map.Empty() }
 
+// Keys returns an iterator over the keys of the map.
+// Iteration order is unspecified.
+func (m DefaultMap[K, V]) Keys() iter.Seq[K] { return m.Map.Keys() }
+
 // Len returns the number of entries in the map.
 func (m DefaultMap[K, V]) Len() int { return m.Map.Len() }
+
+// MustGet returns the value for key.
+// Returns an error if key is absent.
+func (m DefaultMap[K, V]) MustGet(key K) (V, error) { return m.Map.MustGet(key) }
+
+// Remove removes keys from the map and returns the map.
+func (m DefaultMap[K, V]) Remove(keys ...K) DefaultMap[K, V] { m.Map.Remove(keys...); return m }
+
+// Set sets key to value and returns the map.
+func (m DefaultMap[K, V]) Set(key K, value V) DefaultMap[K, V] { m.Map.Set(key, value); return m }
+
+// Values returns an iterator over the values of the map.
+// Iteration order is unspecified.
+func (m DefaultMap[K, V]) Values() iter.Seq[V] { return m.Map.Values() }
