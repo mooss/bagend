@@ -3,6 +3,11 @@ package fun
 
 import "reflect"
 
+// Box transforms the result type of a function to any.
+func Box[A, R any](fun func(A) R) func(A) any {
+	return func(arg A) any { return fun(arg) }
+}
+
 // Identity returns its only argument as-is.
 func Identity[T any](arg T) T { return arg }
 
