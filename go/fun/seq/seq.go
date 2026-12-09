@@ -96,3 +96,17 @@ func Var[T any](args ...T) iter.Seq[T] {
 		}
 	}
 }
+
+// WithCount returns a sequence identical to seq along with a pointer to a counter that tracks the
+// number of elements yielded from the returned sequence.
+func WithCount[T any](seq iter.Seq[T]) (iter.Seq[T], *int) {
+	count := new(int)
+	return func(yield func(T) bool) {
+		for el := range seq {
+			*count++
+			if !yield(el) {
+				return
+			}
+		}
+	}, count
+}
