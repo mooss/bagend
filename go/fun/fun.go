@@ -8,6 +8,9 @@ func Box[A, R any](fun func(A) R) func(A) any {
 	return func(arg A) any { return fun(arg) }
 }
 
+// Erase returns its argument as any.
+func Erase[A any](arg A) any { return arg }
+
 // Identity returns its only argument as-is.
 func Identity[T any](arg T) T { return arg }
 
